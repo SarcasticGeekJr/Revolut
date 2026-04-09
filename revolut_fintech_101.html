@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fintech 101: Everything You Need to Know</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #2a2a35;
+    --accent: #7c5cfc;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8e8f0;
+    --muted: #7a7a8c;
+    --jargon-bg: #1a1a2e;
+    --jargon-border: #7c5cfc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d1a1a 100%);
+    padding: 48px 32px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .header h1 span { color: var(--accent); }
+  .header p {
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 14px;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* CHAPTER */
+  .chapter {
+    padding-top: 56px;
+    display: none;
+  }
+  .chapter.active { display: block; }
+
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(124,92,252,0.1);
+    border: 1px solid rgba(124,92,252,0.3);
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+  .chapter-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .chapter-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 3px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p { margin-bottom: 14px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* JARGON BOX */
+  .jargon {
+    background: var(--jargon-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .jargon-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .jargon-item {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .jargon-item:last-child { margin-bottom: 0; }
+  .jargon-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  /* ANALOGY BOX */
+  .analogy {
+    background: rgba(0, 212, 170, 0.05);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .analogy-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .analogy p { color: #b8f0e6; font-size: 14px; margin-bottom: 0; }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(255, 107, 107, 0.06);
+    border: 1px solid rgba(255, 107, 107, 0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .callout-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .callout p { color: #ffd0d0; font-size: 14px; margin-bottom: 0; }
+
+  /* KEY INSIGHT */
+  .insight {
+    background: rgba(255, 209, 102, 0.05);
+    border: 1px solid rgba(255, 209, 102, 0.25);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .insight-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .insight p { color: #fff3cc; font-size: 14px; margin-bottom: 0; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .flow-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .flow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .flow-dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .flow-connector {
+    width: 2px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--accent), rgba(124,92,252,0.2));
+  }
+  .flow-step:last-child .flow-connector { display: none; }
+  .flow-content {
+    padding-bottom: 20px;
+    flex: 1;
+  }
+  .flow-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .flow-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: var(--surface2); }
+  .compare-table .highlight { color: var(--accent2); font-weight: 500; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* NEXT CHAPTER BTN */
+  .chapter-nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .next-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .next-btn:hover { opacity: 0.85; }
+
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--accent2); font-style: normal; font-weight: 500; }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    position: sticky;
+    top: 48px;
+    z-index: 99;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">// Fintech & Banking 101 — Built for your Revolut Interview</div>
+  <h1>Everything You Need to Know<br>About <span>Banking, Finance & Fintech</span></h1>
+  <p>Sequential. Plain English. Jargon explained. Built specifically so you understand how Revolut operates and why it matters.</p>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:16.6%"></div></div>
+
+<nav class="nav" id="nav">
+  <button class="nav-btn active" onclick="showChapter(0)">1. Banking Basics</button>
+  <button class="nav-btn" onclick="showChapter(1)">2. Money Movement</button>
+  <button class="nav-btn" onclick="showChapter(2)">3. Cards & Payments</button>
+  <button class="nav-btn" onclick="showChapter(3)">4. Fintech & Neobanks</button>
+  <button class="nav-btn" onclick="showChapter(4)">5. Business Models</button>
+  <button class="nav-btn" onclick="showChapter(5)">6. Investment & Valuation</button>
+</nav>
+
+<div class="main">
+
+<!-- ============ CHAPTER 1 ============ -->
+<div class="chapter active" id="ch0">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 01</div>
+    <div>
+      <div class="chapter-title">How Traditional Banking Works</div>
+      <div class="chapter-subtitle">The foundation. Understanding the old system is what makes Revolut's disruption make sense.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What is a Bank, Really?</div>
+    <p>At its core, a bank does two things: it <strong>holds money for people who have it</strong>, and it <strong>lends money to people who need it</strong>. That gap between the two is where banks make their money.</p>
+    <p>You deposit ₹1,00,000 in an HDFC savings account. HDFC pays you 3.5% interest per year. HDFC then lends that same money to someone else at 12% interest. The 8.5% difference is HDFC's profit. Simple as that.</p>
+    <div class="analogy">
+      <div class="analogy-title">// Analogy</div>
+      <p>A bank is like a water tanker. It collects water (money) from people who have too much, pays them a small amount to store it, and sells it to people who need water (borrowers) at a higher price. The gap is profit.</p>
+    </div>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Deposit</span> — Money you park in a bank account. The bank holds it for you.</div>
+      <div class="jargon-item"><span class="jargon-term">Loan / Credit</span> — Money a bank lends to someone who pays it back with interest.</div>
+      <div class="jargon-item"><span class="jargon-term">Interest Rate</span> — The % charged on a loan or paid on deposits per year.</div>
+      <div class="jargon-item"><span class="jargon-term">Net Interest Margin (NIM)</span> — The profit gap between what a bank pays on deposits vs earns on loans. Traditional banks live or die by this number.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Who Controls Banks? Central Banks & Regulators</div>
+    <p>Not every company can just become a bank and start handling people's money. Governments create special regulatory bodies to oversee banks — ensuring they don't take stupid risks with your money.</p>
+    <table class="compare-table">
+      <tr><th>Country</th><th>Central Bank</th><th>Regulator</th></tr>
+      <tr><td>India</td><td class="highlight">RBI (Reserve Bank of India)</td><td>RBI + SEBI</td></tr>
+      <tr><td>UK</td><td class="highlight">Bank of England</td><td>FCA + PRA</td></tr>
+      <tr><td>EU</td><td class="highlight">ECB (European Central Bank)</td><td>National regulators (e.g. Bank of Lithuania)</td></tr>
+      <tr><td>USA</td><td class="highlight">Federal Reserve (The Fed)</td><td>OCC + FDIC + SEC</td></tr>
+    </table>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Central Bank</span> — The "bank for banks." Sets interest rate policy for an entire country. Controls how much money flows in the economy.</div>
+      <div class="jargon-item"><span class="jargon-term">FCA</span> — Financial Conduct Authority. UK's financial watchdog. Decides who can handle UK consumers' money and how.</div>
+      <div class="jargon-item"><span class="jargon-term">PRA</span> — Prudential Regulation Authority. UK regulator specifically for banks and insurers. It's the PRA that gave Revolut its full UK banking license in March 2026.</div>
+      <div class="jargon-item"><span class="jargon-term">Banking License</span> — Official government permission to operate as a bank. Without it, you cannot accept deposits, lend money, or offer deposit insurance.</div>
+      <div class="jargon-item"><span class="jargon-term">Interest Rate Cycle</span> — Central banks raise rates to slow inflation, cut rates to boost the economy. Traditional bank profits rise and fall with this cycle.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Deposit Insurance — What Protects Your Money</div>
+    <p>If a bank collapses, your money doesn't just disappear. Governments created deposit insurance schemes that protect customers up to a limit.</p>
+    <table class="compare-table">
+      <tr><th>Country</th><th>Scheme</th><th>Protection Limit</th></tr>
+      <tr><td>India</td><td class="highlight">DICGC</td><td>₹5 lakh per depositor</td></tr>
+      <tr><td>UK</td><td class="highlight">FSCS</td><td>£120,000 per person</td></tr>
+      <tr><td>USA</td><td class="highlight">FDIC</td><td>$250,000 per person</td></tr>
+    </table>
+    <p>This is why Revolut getting its UK banking license mattered so much — for the first time, UK customers' deposits are now FSCS-protected up to £120,000. Before that, their money was "safeguarded" but not insured.</p>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">FSCS</span> — Financial Services Compensation Scheme. UK's deposit insurance. If your licensed UK bank collapses, you get up to £120,000 back.</div>
+      <div class="jargon-item"><span class="jargon-term">Safeguarded Funds</span> — The e-money alternative to FSCS. Your money is kept in a ringfenced account separate from company funds — but it's not insured. Protection through legal separation, not insurance.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">E-Money License vs Full Banking License</div>
+    <p>This is specifically important for Revolut's history. Not everyone who handles your money is a full bank.</p>
+    <table class="compare-table">
+      <tr><th>Capability</th><th>E-Money License</th><th>Full Banking License</th></tr>
+      <tr><td>Hold customer money</td><td class="highlight">✓ Yes</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Issue debit cards</td><td class="highlight">✓ Yes</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Send/receive payments</td><td class="highlight">✓ Yes</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Offer loans / credit</td><td>✗ No</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Pay interest (own balance sheet)</td><td>✗ No</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Deposit insurance (FSCS)</td><td>✗ No</td><td class="highlight">✓ Yes</td></tr>
+      <tr><td>Call itself a "bank"</td><td>✗ No</td><td class="highlight">✓ Yes</td></tr>
+    </table>
+    <div class="insight">
+      <div class="insight-title">// Interview Gold</div>
+      <p>Revolut operated under an e-money license for 9 years (2015–2024), then a restricted banking license until March 2026. This is why they couldn't offer UK loans or credit cards until now — and why the full license is such a massive inflection point for their revenue potential.</p>
+    </div>
+  </div>
+
+  <div class="chapter-nav"><button class="next-btn" onclick="showChapter(1)">Next: Money Movement →</button></div>
+</div>
+
+<!-- ============ CHAPTER 2 ============ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 02</div>
+    <div>
+      <div class="chapter-title">How Money Moves Around the World</div>
+      <div class="chapter-subtitle">Transfers, FX, exchange rates, and why moving money internationally was broken before fintech.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Domestic Transfers — How Money Moves Within a Country</div>
+    <p>When you send money from your SBI account to an HDFC account, the money doesn't physically move. Banks maintain accounts with each other (or with the central bank) and just update numbers in ledgers.</p>
+    <p>In the UK, this happens through systems like <em>Faster Payments</em> (instant, free). In India it's <em>NEFT, RTGS, IMPS, or UPI</em>. The US uses <em>ACH</em>.</p>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">SEPA</span> — Single Euro Payments Area. A zone covering 36 European countries where transfers between banks happen instantly, for free, like domestic transfers. Revolut users in the EU enjoy free SEPA transfers.</div>
+      <div class="jargon-item"><span class="jargon-term">IBAN</span> — International Bank Account Number. A standardized account number format used across Europe to identify bank accounts uniquely. Like an address for your bank account.</div>
+      <div class="jargon-item"><span class="jargon-term">Sort Code + Account Number</span> — The UK equivalent of IBAN (before IBAN adoption). Your Revolut UK account has both.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">International Transfers — The Old Broken System</div>
+    <p>Sending money across countries was (and still often is) painfully slow, expensive, and opaque. The main system is called <em>SWIFT</em> — built in 1973. When Storonsky founded Revolut, SWIFT transfers took 3–5 days and cost £15–40 per transfer, plus hidden FX markups.</p>
+    <div class="flow">
+      <div class="flow-title">// A traditional international wire transfer</div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">You ask your bank to send £1,000 to Germany</div><div class="flow-desc">Your bank charges £25 transfer fee + applies FX markup</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Your bank sends a SWIFT message to a correspondent bank</div><div class="flow-desc">A "correspondent bank" is a middleman bank both sides trust</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Correspondent bank routes it to German bank</div><div class="flow-desc">Takes another cut. Adds 1–2 days delay</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">German bank receives and converts to EUR</div><div class="flow-desc">Applies their own FX markup. Recipient gets ~€950 instead of €1,160</div></div></div>
+      </div>
+    </div>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">SWIFT</span> — Society for Worldwide Interbank Financial Telecommunication. A messaging network banks use to communicate international transfer instructions. Not the transfer itself — just the message system.</div>
+      <div class="jargon-item"><span class="jargon-term">Wire Transfer</span> — An electronic transfer of money from one bank to another, typically internationally. Usually slow and expensive.</div>
+      <div class="jargon-item"><span class="jargon-term">Correspondent Bank</span> — A middleman bank that facilitates international transfers between banks that don't have direct relationships. Each middleman takes a cut.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Foreign Exchange (FX) — The Core of Revolut's Origin</div>
+    <p>Every time money crosses a currency border, someone converts it. This conversion is never free — there's always a cost hidden somewhere.</p>
+    <p><strong>The Interbank Rate</strong> (also called mid-market rate or spot rate) is the real, raw exchange rate between major banks when they trade currencies with each other at wholesale scale. If you Google "GBP to EUR" right now, you see roughly this rate.</p>
+    <p>But when you go to a bank or airport to exchange money, they give you a <strong>worse rate</strong> — they keep the difference as profit. This difference is called the <strong>FX spread</strong>.</p>
+    <table class="compare-table">
+      <tr><th>Who exchanges</th><th>Rate you get</th><th>Real cost</th></tr>
+      <tr><td>Airport kiosk</td><td>Very bad rate</td><td>Often 5–8% markup hidden in rate</td></tr>
+      <tr><td>Traditional bank</td><td>Moderate rate + fee</td><td>3–5% markup + £5–15 fee</td></tr>
+      <tr><td class="highlight">Revolut (weekday)</td><td class="highlight">Interbank rate</td><td class="highlight">Zero markup (up to monthly limit)</td></tr>
+      <tr><td>Revolut (weekend)</td><td>Slight markup</td><td>~0.5–1% — currency markets are closed</td></tr>
+    </table>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Interbank Rate / Mid-Market Rate / Spot Rate</span> — All mean the same thing: the real wholesale exchange rate. This is what Revolut gives you (on weekdays, within limits).</div>
+      <div class="jargon-item"><span class="jargon-term">FX Spread / Markup</span> — The hidden profit banks add on top of the interbank rate. The gap between what a rate should be and what you actually get.</div>
+      <div class="jargon-item"><span class="jargon-term">FX Volume</span> — Total value of currency exchanges processed. Revolut handles over $1.5 billion in FX daily — even tiny spreads on huge volume = big money.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav"><button class="next-btn" onclick="showChapter(2)">Next: Cards & Payments →</button></div>
+</div>
+
+<!-- ============ CHAPTER 3 ============ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 03</div>
+    <div>
+      <div class="chapter-title">Cards & Payments Infrastructure</div>
+      <div class="chapter-subtitle">How a card payment actually works. Who are the 3 players? Where does the money flow?</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">The 3 Players in Every Card Transaction</div>
+    <p>Most people think a Visa card is Visa's card. It's not. Three separate businesses are involved in every single card swipe.</p>
+    <table class="compare-table">
+      <tr><th>Player</th><th>Who they are</th><th>Example</th></tr>
+      <tr><td><strong>Card Network</strong></td><td>Owns the payment highway. Routes transactions globally.</td><td class="highlight">Visa, Mastercard, Amex</td></tr>
+      <tr><td><strong>Card Issuer</strong></td><td>Gave you the card. Holds your account. Takes risk.</td><td class="highlight">Revolut, HDFC, Barclays, SBI</td></tr>
+      <tr><td><strong>Acquirer</strong></td><td>The merchant's bank. Accepts the payment on their side.</td><td class="highlight">Stripe, Worldpay, PayU</td></tr>
+    </table>
+    <div class="analogy">
+      <div class="analogy-title">// Analogy</div>
+      <p>Visa/Mastercard = the highway. Revolut = the car manufacturer that made your car. The merchant's bank = the parking lot on the other end. The highway connects them all, but each party is independent.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">How Money Flows When You Swipe Your Revolut Card</div>
+    <p>Let's say you buy a £10 coffee in London using your Revolut Mastercard.</p>
+    <div class="flow">
+      <div class="flow-title">// The life of one card payment</div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">You tap your Revolut card at the café</div><div class="flow-desc">Takes ~2 seconds</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Café's payment terminal contacts their acquirer (e.g. Worldpay)</div><div class="flow-desc">The acquirer says "I'll front £10 to the café, pending approval"</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Request travels through Mastercard's network</div><div class="flow-desc">Mastercard routes it to Revolut (the card issuer)</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Revolut checks: do you have £10? Is the card valid?</div><div class="flow-desc">Approves or declines in milliseconds</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Approval flows back. Café gets confirmation.</div><div class="flow-desc">Settlement (actual money movement) happens later in batch — usually T+1 or T+2</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Merchant receives ~£9.77</div><div class="flow-desc">~£0.23 split between Mastercard (~£0.05) and Revolut (~£0.18 interchange)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Interchange Fees — Revolut's Biggest Revenue Stream</div>
+    <p>Every card transaction generates a small % fee paid by the merchant to the card issuer (Revolut) via the card network. The user pays nothing visible.</p>
+    <p>In the EU/UK, interchange is capped at <strong>0.2% for debit cards and 0.3% for credit cards</strong> (by regulation). In the US it can be up to 1.5%+.</p>
+    <p>At 70 million users spending billions monthly, 0.2% adds up to <strong>$1.3 billion per year</strong> for Revolut — from invisible fees merchants absorb on every transaction.</p>
+    <div class="callout">
+      <div class="callout-title">// Why this is brilliant marketing</div>
+      <p>From the user's perspective, Revolut is completely free. The user never sees the interchange fee — the merchant pays it. So Revolut earns money from every free user without charging them anything. That's why 70 million free users are still hugely valuable.</p>
+    </div>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Interchange Fee</span> — % of transaction paid by merchant to the card issuer on every card payment. Typically 0.2–1.5%. The invisible revenue engine of card businesses.</div>
+      <div class="jargon-item"><span class="jargon-term">Settlement</span> — When money actually moves between banks to settle a transaction. Usually happens in batches overnight. The instant approval you see is just an authorization — real settlement comes later.</div>
+      <div class="jargon-item"><span class="jargon-term">Authorization vs Settlement</span> — Authorization = instant approval in 2 seconds. Settlement = actual money movement, usually T+1 (next day) or T+2.</div>
+      <div class="jargon-item"><span class="jargon-term">Prepaid Card</span> — A card loaded with money upfront. You can only spend what's already on it. No credit, no lending. This is what Revolut started with — easiest to license, easiest to regulate.</div>
+      <div class="jargon-item"><span class="jargon-term">Virtual Card</span> — A card with a number but no physical plastic. Used for online payments. Revolut lets you generate disposable virtual cards for security.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav"><button class="next-btn" onclick="showChapter(3)">Next: Fintech & Neobanks →</button></div>
+</div>
+
+<!-- ============ CHAPTER 4 ============ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 04</div>
+    <div>
+      <div class="chapter-title">Fintech, Neobanks & the Challenger Revolution</div>
+      <div class="chapter-subtitle">What fintech actually means, how neobanks differ from traditional banks, and where Revolut sits.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What is Fintech?</div>
+    <p><em>Fintech</em> = Financial Technology. It simply means using software and technology to deliver financial services that were previously done by traditional banks and institutions.</p>
+    <p>It's a broad umbrella. Fintech includes payments (Stripe, Razorpay), lending (LendingClub), insurance (Lemonade), investments (Zerodha, Robinhood), crypto (Coinbase), and banking (Revolut, Monzo).</p>
+    <div class="analogy">
+      <div class="analogy-title">// Analogy</div>
+      <p>Traditional banks are like old Kodak stores — physical, slow, expensive, but dominant for decades. Fintechs are like smartphone cameras — no physical infrastructure, built on software, 100x cheaper to run, and slowly making Kodak obsolete.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Neobanks vs Traditional Banks</div>
+    <p>A <em>neobank</em> is a bank (or bank-like product) that exists entirely digitally — no physical branches, no paper forms, no queues. Everything through an app.</p>
+    <table class="compare-table">
+      <tr><th>Aspect</th><th>Traditional Bank</th><th>Neobank (Revolut)</th></tr>
+      <tr><td>Branches</td><td>Hundreds/thousands</td><td class="highlight">Zero</td></tr>
+      <tr><td>Account opening</td><td>Branch visit, days</td><td class="highlight">App, 10 minutes</td></tr>
+      <tr><td>Cost to serve one customer</td><td>~£200–300/year</td><td class="highlight">~£20–30/year</td></tr>
+      <tr><td>Product range (2015)</td><td>Full banking suite</td><td class="highlight">Just FX card</td></tr>
+      <tr><td>Product range (2026)</td><td>Full banking suite</td><td class="highlight">50+ products — often more innovative</td></tr>
+      <tr><td>Trust & legacy</td><td>Decades/centuries</td><td class="highlight">Still building</td></tr>
+      <tr><td>Customer service</td><td>Branch + phone</td><td class="highlight">App chat + AI (improving)</td></tr>
+    </table>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Neobank</span> — A digital-only bank. No physical branches. App-first. Examples: Revolut, Monzo (UK), N26 (Germany), Nubank (Brazil), Chime (USA).</div>
+      <div class="jargon-item"><span class="jargon-term">Challenger Bank</span> — A newer bank "challenging" the big traditional incumbents. Often used interchangeably with neobank, though challenger banks typically have full banking licenses.</div>
+      <div class="jargon-item"><span class="jargon-term">Incumbent</span> — The established, dominant player an industry. In UK banking: Barclays, HSBC, NatWest, Lloyds. Revolut's challengers are the incumbents.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">The Super App — What Revolut is Becoming</div>
+    <p>A <em>super app</em> is a single app that does everything — not just one thing well. The concept originated in Asia with WeChat (China) and Grab (Southeast Asia), which started as messaging/taxi apps and expanded to payments, banking, food delivery, shopping, and more.</p>
+    <p>Revolut's ambition is to be the Western world's first financial super app — one app where you spend, save, invest, exchange currency, buy insurance, trade crypto, book travel, and eventually get a mortgage.</p>
+    <div class="insight">
+      <div class="insight-title">// Why this matters for your interview</div>
+      <p>The "main account" strategy is the super app strategy in disguise. Once Revolut is your salary account, your savings account, your investment account, and your travel card — switching to another provider requires moving everything. That's called "switching cost" — and it's the moat Revolut is building.</p>
+    </div>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Super App</span> — One app that replaces many apps for daily life. Banking, payments, investments, lifestyle services all in one.</div>
+      <div class="jargon-item"><span class="jargon-term">Switching Cost</span> — The pain and effort of moving from one provider to another. The more products you use with Revolut, the harder it is to leave. Banks love high switching costs.</div>
+      <div class="jargon-item"><span class="jargon-term">Primary Account</span> — The bank account where your salary lands and from which you pay all your bills. The most valuable type of banking relationship. This is what Revolut desperately wants to be.</div>
+      <div class="jargon-item"><span class="jargon-term">TAM (Total Addressable Market)</span> — The total market size opportunity if a company captured 100% of it. Global banking is a multi-trillion dollar TAM — which is why investors value Revolut at $75B despite it serving only 70M of 8 billion people.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav"><button class="next-btn" onclick="showChapter(4)">Next: Business Models →</button></div>
+</div>
+
+<!-- ============ CHAPTER 5 ============ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 05</div>
+    <div>
+      <div class="chapter-title">Business Models & Revenue</div>
+      <div class="chapter-subtitle">How Revolut makes money — every stream explained from scratch.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Freemium — The Foundation</div>
+    <p><em>Freemium</em> = Free + Premium. Give a useful product for free to acquire millions of users. Then convert the most engaged ones to paid tiers.</p>
+    <p>Revolut's free plan earns money even on free users via interchange. Then 45% of users upgrading to paid plans generates direct subscription revenue. Each paid tier is designed to trigger at a specific pain point — you hit the £1,000 FX limit on a trip, and suddenly Premium at £7.99/month looks worth it.</p>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Freemium</span> — Business model where basic features are free, premium features cost money. Spotify, Dropbox, Revolut all use this.</div>
+      <div class="jargon-item"><span class="jargon-term">Conversion Rate</span> — % of free users who upgrade to paid. Even a 5% conversion rate on 70M users = 3.5M paying subscribers.</div>
+      <div class="jargon-item"><span class="jargon-term">ARPU</span> — Average Revenue Per User. Total revenue ÷ total users. Revolut's ARPU is ~$80–90/year and rising as more users adopt paid plans and use wealth products.</div>
+      <div class="jargon-item"><span class="jargon-term">LTV (Lifetime Value)</span> — Total revenue a customer generates over their entire relationship with you. Higher LTV = worth spending more to acquire them.</div>
+      <div class="jargon-item"><span class="jargon-term">CAC (Customer Acquisition Cost)</span> — How much it costs to acquire one new customer. Revolut's CAC is very low (~£5–15) because 65% of users come through referrals.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Revolut's 6 Revenue Streams — All Explained</div>
+    <table class="compare-table">
+      <tr><th>Stream</th><th>How it works</th><th>2025 Revenue</th></tr>
+      <tr><td><strong>Interchange</strong></td><td>0.2% of every card swipe, paid by merchant invisibly</td><td class="highlight">$1.3B</td></tr>
+      <tr><td><strong>Subscriptions</strong></td><td>Monthly plans (£3.99–£45). Recurring, predictable revenue.</td><td class="highlight">$936M</td></tr>
+      <tr><td><strong>Wealth Products</strong></td><td>Crypto spreads, stock commissions, ETF fees, savings margin</td><td class="highlight">$876M</td></tr>
+      <tr><td><strong>FX</strong></td><td>Weekend markup, over-limit conversions, some currency spreads</td><td class="highlight">$800M</td></tr>
+      <tr><td><strong>Interest Income</strong></td><td>Lending margin on £2.2B loan book + interest on £50B deposits</td><td class="highlight">Growing fast</td></tr>
+      <tr><td><strong>Business Accounts</strong></td><td>Monthly fees + payment processing from 767K business customers</td><td class="highlight">$1B+ annualised</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Fee-Based vs Interest-Based Revenue — Why It Matters</div>
+    <p>Traditional banks earn most of their money from <em>Net Interest Margin</em> — lending money out at a higher rate than they pay depositors. This model is deeply sensitive to interest rate changes set by central banks.</p>
+    <p>When the Bank of England cuts interest rates from 5% to 1%, bank profits can collapse. The lending margin shrinks. Savers get less. Borrowers pay less. Banks earn less.</p>
+    <p>Revolut earns 76% of revenue from <em>fees</em> — interchange, subscriptions, FX commissions, trading commissions. These don't care what interest rates are. People swipe cards whether rates are high or low. This makes Revolut's revenue far more predictable and resilient.</p>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Net Interest Margin (NIM)</span> — The profit gap between a bank's deposit rate (what it pays you) and lending rate (what it charges borrowers). Traditional bank's lifeline.</div>
+      <div class="jargon-item"><span class="jargon-term">Rate Cycle</span> — Interest rates going up and down over time. Central banks raise rates to fight inflation, cut rates to stimulate growth. Traditional bank profits are tied to this cycle.</div>
+      <div class="jargon-item"><span class="jargon-term">Recurring Revenue</span> — Revenue that repeats predictably, month after month. Subscriptions are recurring. Interchange is transaction-dependent (not guaranteed but very consistent).</div>
+      <div class="jargon-item"><span class="jargon-term">Lending Portfolio</span> — The total amount a bank has lent out. Revolut's is £2.2B and growing. Each loan earns interest. Bigger portfolio = more interest income.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav"><button class="next-btn" onclick="showChapter(5)">Next: Investment & Valuation →</button></div>
+</div>
+
+<!-- ============ CHAPTER 6 ============ -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-num">CH 06</div>
+    <div>
+      <div class="chapter-title">Investment, Valuation & Startup Finance</div>
+      <div class="chapter-subtitle">Funding rounds, valuations, unicorns, IPOs — all the terms from the briefing doc demystified.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">How Startups Get Funded</div>
+    <p>A startup needs money to grow before it's making profit. It raises this money by selling small pieces of ownership (called <em>equity</em> or <em>shares</em>) to investors. Each time it does this, it's called a <em>funding round</em>.</p>
+    <div class="flow">
+      <div class="flow-title">// Revolut's funding journey</div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Seed / Early (2015) — $3.5M</div><div class="flow-desc">Storonsky's own money + small angel investors. Just enough to build MVP.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Series A (2016) — $15M</div><div class="flow-desc">First major institutional investors. 100K users proven.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Series B (2017) — $66M at $300M valuation</div><div class="flow-desc">Adding crypto trading, expanding Europe.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Series C (2018) — $250M at $1.7B valuation</div><div class="flow-desc">Unicorn status. US expansion begins.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Series D (2020) — $500M at $5.5B</div><div class="flow-desc">Survived COVID. Accelerating growth.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Series E (2021) — $800M at $33B</div><div class="flow-desc">SoftBank + Tiger Global. Super app ambitions.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Secondary sale (2024) — $45B valuation</div><div class="flow-desc">Existing shareholders sold shares. No new money to company.</div></div></div>
+        <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><div class="flow-label">Secondary sale (Nov 2025) — $75B valuation</div><div class="flow-desc">Coatue, Fidelity, a16z, Nvidia's NVentures. IPO preparation.</div></div></div>
+      </div>
+    </div>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Equity / Shares</span> — Ownership percentage in a company. If you own 1% equity in Revolut (valued at $75B), your stake is worth $750M.</div>
+      <div class="jargon-item"><span class="jargon-term">Funding Round</span> — Each time a company sells shares to raise money. Named Series A, B, C... as the company grows. Later rounds = bigger amounts, higher valuations.</div>
+      <div class="jargon-item"><span class="jargon-term">Angel Investor</span> — An individual (often wealthy, experienced) who invests early at high risk. Like a bet on a person as much as a product.</div>
+      <div class="jargon-item"><span class="jargon-term">VC (Venture Capital)</span> — A firm that pools money from wealthy people/institutions and invests in startups. SoftBank, Tiger Global, a16z are VCs who invested in Revolut.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Valuation — What Does it Actually Mean?</div>
+    <p>A <em>valuation</em> is the agreed total worth of a company at a specific moment. It's not cash. It's not guaranteed. It's what the market believes the company is worth right now.</p>
+    <p>Valuation is calculated as: <strong>Price paid per share × total number of shares = Total company valuation</strong></p>
+    <p>If an investor buys 1% of Revolut for $750 million, the implied valuation is $75 billion. The investor agreed the whole company is worth $75B — because they paid $750M for 1% of it.</p>
+    <div class="callout">
+      <div class="callout-title">// Important nuance</div>
+      <p>Valuation is not profit. Revolut is valued at $75B but earned $1.7B profit in 2025. The valuation reflects what investors think Revolut will be worth in the future — based on growth trajectory, market opportunity, and competitive position. It's a bet on the future, not a measurement of today.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Primary vs Secondary Share Sale</div>
+    <table class="compare-table">
+      <tr><th>Type</th><th>Who sells shares</th><th>Who gets the money</th><th>Effect</th></tr>
+      <tr><td><strong>Primary</strong></td><td>The company issues new shares</td><td class="highlight">The company</td><td>Company raises cash to grow. Existing shareholders get slightly diluted.</td></tr>
+      <tr><td><strong>Secondary</strong></td><td>Existing shareholders sell their shares</td><td class="highlight">The selling shareholder</td><td>Company gets no cash. But establishes a new market valuation. Lets early investors/employees cash out.</td></tr>
+    </table>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Unicorn</span> — A private startup valued at $1 billion or more. Called unicorn because it used to be rare. Now 1,000+ exist globally.</div>
+      <div class="jargon-item"><span class="jargon-term">Dilution</span> — When new shares are issued, existing shareholders' % ownership decreases. If you owned 10% and 10% more shares are created, you now own ~9%. Your % shrank — you were "diluted."</div>
+      <div class="jargon-item"><span class="jargon-term">IPO (Initial Public Offering)</span> — When a private company sells shares to the general public on a stock exchange for the first time. Revolut is expected to IPO on Nasdaq around 2027–2028. After an IPO, anyone can buy shares.</div>
+      <div class="jargon-item"><span class="jargon-term">Nasdaq / NYSE / LSE</span> — Stock exchanges. Nasdaq and NYSE are in the US. LSE is London Stock Exchange. Where public company shares are bought and sold every day.</div>
+      <div class="jargon-item"><span class="jargon-term">Pre-IPO</span> — The period before a company goes public. Shares can only be traded in private secondary sales between known parties — not the general public.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Unit Economics — How You Know if a Business Actually Works</div>
+    <p>A company can be growing fast and still be a bad business. <em>Unit economics</em> asks: does each individual customer relationship make money? If it costs £50 to acquire a customer who only generates £20 in revenue — that's broken unit economics.</p>
+    <p>Revolut's unit economics are strong: CAC ~£5–15 (mostly referrals). ARPU $80–90/year and climbing. LTV potentially £300–500+ per customer as they adopt more products. That's a very healthy ratio.</p>
+    <div class="jargon">
+      <div class="jargon-title">// Jargon</div>
+      <div class="jargon-item"><span class="jargon-term">Unit Economics</span> — The revenue and costs associated with one individual customer. The fundamental test of whether a business model actually works at scale.</div>
+      <div class="jargon-item"><span class="jargon-term">CAGR (Compound Annual Growth Rate)</span> — How fast something has grown per year on average. Revolut's revenue CAGR since 2019 is 76% — meaning it more than doubled every ~1.2 years on average.</div>
+      <div class="jargon-item"><span class="jargon-term">Profitability</span> — When revenue exceeds costs. Revolut turned its first full-year profit in 2021. By 2025, profit was $1.7B on $6B revenue — a 28% profit margin.</div>
+      <div class="jargon-item"><span class="jargon-term">Profit Margin</span> — Profit as a % of revenue. 28% means Revolut keeps $0.28 from every $1 it earns. Traditional banks typically operate at 15–25% margins.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; padding: 24px; background: linear-gradient(135deg, rgba(124,92,252,0.1), rgba(0,212,170,0.05)); border: 1px solid rgba(124,92,252,0.3); border-radius: 12px;">
+    <div style="font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--accent);">You're ready. Here's what you now understand:</div>
+    <div style="font-size: 13px; color: var(--muted); line-height: 2;">
+      ✓ How traditional banking works and why it was ripe for disruption<br>
+      ✓ How money moves domestically and internationally (SWIFT, SEPA, IBAN)<br>
+      ✓ What FX rates are and how Revolut's core proposition worked<br>
+      ✓ The 3-player card ecosystem: issuer, network, acquirer<br>
+      ✓ Interchange fees — the invisible engine powering free users<br>
+      ✓ E-money license vs full banking license and why March 2026 mattered<br>
+      ✓ Neobanks, challenger banks, and the super app strategy<br>
+      ✓ Revolut's 6 revenue streams — every one from scratch<br>
+      ✓ Funding rounds, valuations, primary vs secondary, unicorn, IPO<br>
+      ✓ Unit economics: CAC, ARPU, LTV, CAGR, profit margin
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+  const chapters = document.querySelectorAll('.chapter');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const progress = document.getElementById('progress');
+  const total = chapters.length;
+
+  function showChapter(idx) {
+    chapters.forEach((c, i) => {
+      c.classList.toggle('active', i === idx);
+    });
+    navBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+    });
+    progress.style.width = ((idx + 1) / total * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
